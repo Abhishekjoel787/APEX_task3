@@ -87,6 +87,9 @@ fun LoginScreen(onLoginClick: () -> Unit) {
 
 @Composable
 fun HomeScreen() {
+    val helper = FirebaseHelper()
+    var output by remember { mutableStateOf("Output will appear here") }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -96,8 +99,45 @@ fun HomeScreen() {
     ) {
         Text("Welcome to MyApp!", style = MaterialTheme.typography.headlineLarge)
         Spacer(modifier = Modifier.height(20.dp))
+
+        // Old buttons
         Button(onClick = { }) { Text("Profile") }
         Spacer(modifier = Modifier.height(12.dp))
         Button(onClick = { }) { Text("Settings") }
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // 🔹 New Firebase button
+        Button(onClick = {
+            helper.writeMessage("Hello Firebase from Task 3 🚀")
+            output = "Message sent to Firebase!"
+        }) {
+            Text("Save to Firebase")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // 🔹 New Retrofit button
+        Button(onClick = {
+            RetrofitClient.instance.getPosts().enqueue(object : retrofit2.Callback<List<Post>> {
+                override fun onResponse(
+                    call: retrofit2.Call<List<Post>>,
+                    response: retrofit2.Response<List<Post>>
+                ) {
+                    if (response.isSuccessful && response.body() != null) {
+                        output = response.body()!![0].title
+                    } else {
+                        output = "Error: Empty response"
+                    }
+                }
+
+                override fun onFailure(call: retrofit2.Call<List<Post>>, t: Throwable) {
+                    output = "Failed: ${t.message}"
+                }
+            })
+        }) {
+            Text("Fetch API Data")
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(text = output, style = MaterialTheme.typography.bodyLarge)
     }
 }

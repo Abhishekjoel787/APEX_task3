@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "853246105563",
+    "project_id": "apex-demo-f7596",
+    "storage_bucket": "apex-demo-f7596.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:853246105563:android:08af54837edddb214a79fe",
+        "android_client_info": {
+          "package_name": "com.example.apexdemo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrYm6A_1vEPoytQLrWJ9FlJpy8RY7SPG8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
